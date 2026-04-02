@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Useful Shoes</title>
+
+<style>
+html { scroll-behavior: smooth; }
+
+/* BACKGROUND */
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  color: #222;
+  background: linear-gradient(-45deg, #0f2027, #203a43, #2c5364);
+  background-size: 400% 400%;
+  animation: bg 15s ease infinite;
+}
+
+@keyframes bg {
+  0% {background-position: 0% 50%;}
+  50% {background-position: 100% 50%;}
+  100% {background-position: 0% 50%;}
+}
+
+/* HEADER */
+header {
+  background: black;
+  color: white;
+  padding: 15px;
+  text-align: center;
+  font-size: 24px;
+}
+
+/* NAV */
+nav {
+  background: #111;
+  padding: 10px;
+  text-align: center;
+}
+nav a {
+  color: white;
+  margin: 0 15px;
+  text-decoration: none;
+}
+nav a:hover { color: #00ffcc; }
+
+/* CART */
+.cart {
+  position: fixed;
+  top: 15px;
+  right: 20px;
+  background: #00aa88;
+  color: white;
+  padding: 8px 12px;
+  border-radius: 20px;
+}
+
+/* INTRO */
+.intro {
+  text-align: center;
+  padding: 60px 20px;
+  color: white;
+}
+.scroll-btn {
+  padding: 10px 20px;
+  background: black;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+.scroll-btn:hover { background: #00aa88; }
+
+/* 🔥 GLOWING ABOUT SECTION */
+.about {
+  margin: 20px;
+  padding: 60px 20px;
+  text-align: center;
+  border-radius: 15px;
+  color: white;
+
+  background: linear-gradient(120deg, #001f4d, #003366, #001f4d);
+  background-size: 300% 300%;
+  animation: glowBG 8s ease infinite;
+
+  box-shadow: 0 0 20px rgba(0,255,200,0.3),
+              0 0 40px rgba(0,255,200,0.2);
+}
+
+@keyframes glowBG {
+  0% {background-position: 0% 50%;}
+  50% {background-position: 100% 50%;}
+  100% {background-position: 0% 50%;}
+}
+
+.about p {
+  max-width: 800px;
+  margin: auto;
+  color: #d0e6ff;
+}
+
+/* TABLES FIXED */
+table {
+  margin: 25px auto;
+  border-collapse: collapse;
+  width: 80%;
+  background: #ffffff;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+th {
+  background: black;
+  color: white;
+}
+
+td {
+  color: #333;
+}
+
+th, td {
+  padding: 12px;
+  border: 1px solid black;
+}
+
+/* PRODUCT GRID */
+.container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+  padding: 20px;
+}
+
+.card {
+  background: #ffffff;
+  border-radius: 10px;
+  text-align: center;
+  padding: 15px;
+  transition: 0.3s;
+}
+.card:hover {
+  transform: translateY(-5px);
+}
+.card img {
+  width: 100%;
+  border-radius: 10px;
+}
+.price {
+  color: #00aa88;
+  font-weight: bold;
+}
+
+/* BUTTONS */
+button {
+  margin-top: 10px;
+  padding: 10px;
+  border: none;
+  background: black;
+  color: white;
+  cursor: pointer;
+}
+button:hover { background: #00aa88; }
+
+/* 📩 CONTACT SECTION */
+.contact {
+  margin: 20px;
+  padding: 50px;
+  background: #111;
+  color: white;
+  text-align: center;
+  border-radius: 10px;
+}
+
+.contact input,
+.contact textarea {
+  width: 80%;
+  max-width: 400px;
+  padding: 10px;
+  margin: 10px;
+  border: none;
+  border-radius: 5px;
+}
+
+/* SOCIAL LINKS */
+.social a {
+  display: inline-block;
+  margin: 10px;
+  color: #00ffcc;
+  text-decoration: none;
+  font-weight: bold;
+}
+.social a:hover {
+  color: white;
+}
+
+/* FOOTER */
+footer {
+  background: black;
+  color: white;
+  text-align: center;
+  padding: 10px;
+}
+
+/* FADE */
+.fade {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: 0.8s;
+}
+.fade.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* SCROLL TO TOP BUTTON */
+#topBtn {
+  display: none;
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  z-index: 999;
+  background-color: #00aa88;
+  color: white;
+  border: none;
+  padding: 12px 16px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 18px;
+}
+#topBtn:hover { background-color: black; }
+</style>
+</head>
+
+<body>
+
+<header>Useful Shoes</header>
+
+<div class="cart">Cart: <span id="cartCount">0</span></div>
+
+<nav>
+  <a href="#">Home</a>
+  <a href="#about">About</a>
+  <a href="#products">Products</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<div class="intro fade">
+  <h2>Welcome to Our Shoe Store</h2>
+  <p>Comfort + Style in every step 👟</p>
+  <button class="scroll-btn" onclick="document.getElementById('products').scrollIntoView()">Shop Now</button>
+</div>
+
+<!-- ABOUT -->
+<div id="about" class="about fade">
+  <h2>About Our Shop</h2>
+  <p>We provide stylish, comfortable, and durable footwear for everyday life.</p>
+
+  <table>
+    <tr><th>Feature</th><th>Description</th></tr>
+    <tr><td>Quality</td><td>Premium materials</td></tr>
+    <tr><td>Comfort</td><td>All-day wear</td></tr>
+    <tr><td>Style</td><td>Modern look</td></tr>
+    <tr><td>Price</td><td>Affordable</td></tr>
+  </table>
+</div>
+
+<!-- PRODUCTS -->
+<div id="products" class="container">
+
+  <div class="card fade">
+    <img src="https://reebok.ph/cdn/shop/files/ssph.zone-1755505696-100228760_SLC_eCom.jpg?v=1755505737&width=533">
+    <h3>Running Shoe</h3>
+    <p class="price">$120</p>
+    <button onclick="addToCart()">Add to Cart</button>
+  </div>
+
+  <div class="card fade">
+    <img src="https://timberland.co.za/cdn/shop/files/TB0A43GGAJP-HERO.jpg?v=1771580345&width=1200">
+    <h3>Street Sneaker</h3>
+    <p class="price">$95</p>
+    <button onclick="addToCart()">Add to Cart</button>
+  </div>
+
+  <div class="card fade">
+    <img src="https://sportscentral.ph/cdn/shop/files/AURORA_FQ8937-001_PHSRH000-2000_800x800.webp?v=1773586946">
+    <h3>Sport Trainer</h3>
+    <p class="price">$110</p>
+    <button onclick="addToCart()">Add to Cart</button>
+  </div>
+
+</div>
+
+<!-- CONTACT -->
+<div id="contact" class="contact fade">
+  <h2>Contact Us</h2>
+
+  <!-- ABOUT ME -->
+  <h3>About Me</h3>
+  <p style="max-width:600px;margin:auto;color:#ccc;">
+  Hi! I'm the creator of Useful Shoes 👟. I built this website to showcase stylish and comfortable footwear 
+  while improving my web development skills.
+  </p>
+
+  <!-- SOCIAL LINKS -->
+  <div class="social">
+    <a href="https://www.facebook.com/profile.php?id=61587978826946" target="_blank">Facebook</a>
+  </div>
+
+  <p>Send us a message 👇</p>
+  <input type="text" placeholder="Your Name"><br>
+  <input type="email" placeholder="Your Email"><br>
+  <textarea rows="4" placeholder="Message"></textarea><br>
+  <button onclick="alert('Message sent!')">Send</button>
+</div>
+
+<footer>© 2026 Useful Shoes</footer>
+
+<!-- SCROLL BUTTON -->
+<button id="topBtn" onclick="scrollToTop()">↑</button>
+
+<script>
+let cart = 0;
+function addToCart() {
+  cart++;
+  document.getElementById("cartCount").innerText = cart;
+}
+
+const faders = document.querySelectorAll('.fade');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('show');
+    }
+  });
+});
+faders.forEach(el => observer.observe(el));
+
+/* SCROLL TO TOP */
+const topBtn = document.getElementById("topBtn");
+
+window.onscroll = function() {
+  if (document.documentElement.scrollTop > 200) {
+    topBtn.style.display = "block";
+  } else {
+    topBtn.style.display = "none";
+  }
+};
+
+function scrollToTop() {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+
+</body>
+</html>
